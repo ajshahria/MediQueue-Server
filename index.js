@@ -11,17 +11,9 @@ const port = process.env.PORT || 5000;
 app.use(express.json())
 app.use(cors())
 
-const client = new MongoClient(uri, {
-  serverApi: {
-    version: ServerApiVersion.v1,
-    strict: true,
-    deprecationErrors: true,
-  }
-});
-
 // JWT Verification Middleware
 const JWKS = createRemoteJWKSet(
-  new URL(`${process.env.CLIENT_URI || 'https://medi-queue-tutor-booking-system.vercel.app'}/api/auth/jwks`)
+  new URL(`${process.env.CLIENT_URI || 'https://medi-queue-tutor-booking-system-theta.vercel.app'}/api/auth/jwks`)
 )
 
 const verifyToken = async (req, res, next) => {
@@ -44,16 +36,41 @@ const verifyToken = async (req, res, next) => {
   }
 }
 
+app.get('/', (req, res) => {
+  res.send('MediQueue Server API is running');
+});
+
+app.get('/health', (req, res) => {
+  const databaseConfigured = Boolean(uri);
+  res.status(databaseConfigured ? 200 : 503).json({
+    status: databaseConfigured ? 'ok' : 'degraded',
+    databaseConfigured
+  });
+});
+
 async function run() {
+  if (!uri) {
+    console.error('MONGO_URI is not configured. Database routes are unavailable.');
+    app.use((req, res) => {
+      res.status(503).json({
+        message: 'Server database configuration is unavailable'
+      });
+    });
+    return;
+  }
+
+  const client = new MongoClient(uri, {
+    serverApi: {
+      version: ServerApiVersion.v1,
+      strict: true,
+      deprecationErrors: true,
+    }
+  });
+
   try {
     const db = client.db('mediQueueDB');
     const tutorCollection = db.collection('tutors');
     const bookingCollection = db.collection('bookings');
-
-    // Root endpoint
-    app.get('/', (req, res) => {
-      res.send('MediQueue Server API is running');
-    });
 
     // Add tutor POST (private)
     app.post('/tutors', verifyToken, async (req, res) => {
@@ -243,7 +260,14 @@ async function run() {
   } finally {
   }
 }
-run().catch(console.dir);
+run().catch((error) => {
+  console.error('Failed to initialize database routes:', error.message);
+  app.use((req, res) => {
+    res.status(503).json({
+      message: 'Server database configuration is unavailable'
+    });
+  });
+});
 
 if (process.env.NODE_ENV !== 'production') {
   app.listen(port, () => {
