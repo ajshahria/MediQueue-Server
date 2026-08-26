@@ -21,7 +21,7 @@ const client = new MongoClient(uri, {
 
 // JWT Verification Middleware
 const JWKS = createRemoteJWKSet(
-  new URL(`${process.env.CLIENT_URI || 'http://localhost:3000'}/api/auth/jwks`)
+  new URL(`${process.env.CLIENT_URI || 'https://medi-queue-tutor-booking-system.vercel.app'}/api/auth/jwks`)
 )
 
 const verifyToken = async (req, res, next) => {
