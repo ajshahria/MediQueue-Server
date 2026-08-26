@@ -50,6 +50,11 @@ async function run() {
     const tutorCollection = db.collection('tutors');
     const bookingCollection = db.collection('bookings');
 
+    // Root endpoint
+    app.get('/', (req, res) => {
+      res.send('MediQueue Server API is running');
+    });
+
     // Add tutor POST (private)
     app.post('/tutors', verifyToken, async (req, res) => {
       const newTutor = req.body;
@@ -240,10 +245,10 @@ async function run() {
 }
 run().catch(console.dir);
 
-app.get('/', (req, res) => {
-  res.send('MediQueue Server API is running')
-})
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(port, () => {
+    console.log(`MediQueue Server running on port ${port}`);
+  });
+}
 
-app.listen(port, () => {
-  console.log(`MediQueue Server running on port ${port}`)
-})
+module.exports = app;
