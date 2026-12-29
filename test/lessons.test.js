@@ -80,6 +80,17 @@ test('phone and meeting details appear only after the tutor accepts', async () =
   assert.equal(mine.meetingInfo, 'https://meet.example.com/abc');
 });
 
+test('sample tutors have a shared login, so phone numbers sent to them are never stored', async () => {
+  const tutor = await ctx.newTutor('Sample');
+  await ctx.db.collection('tutorProfiles').updateOne({ _id: tutor.tutorId }, { $set: { isDemo: true } });
+  const student = await ctx.newUser('Visitor');
+  const { body } = await student.post('/lessons', booking(tutor, '2026-01-06T10:00:00Z')).expect(201);
+  const saved = await ctx.db.collection('lessons').findOne({ tutorId: tutor.tutorId });
+  assert.equal(saved.phone, '');
+  await tutor.post(`/lessons/${body.lesson.id}/accept`, { meetingInfo: 'https://meet.example.com/x' }).expect(200);
+  assert.equal((await tutor.get('/lessons?as=tutor')).body.lessons[0].phone, '');
+});
+
 test('only the people in a lesson can see or change it', async () => {
   const [tutor, student] = await people('Perm');
   const [otherTutor, stranger] = await people('PermOther');

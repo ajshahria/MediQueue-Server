@@ -146,7 +146,8 @@ function createLessonService(db, now, { tutors, notifications }) {
         ...(input.type === 'trial' && { trialLock: true }),
         status: 'pending',
         price: input.type === 'trial' ? tutor.trial.price : tutor.hourlyRate,
-        phone: input.phone,
+        // Sample tutors have a login that every visitor can use.
+        phone: tutor.isDemo ? '' : input.phone,
         note: input.note,
         reviewed: false,
         createdAt: now(),
