@@ -19,7 +19,7 @@ function createApp({ db, verifyToken, clientUri, now = () => new Date() }) {
   const lessons = createLessonService(db, now, { tutors, notifications });
   const context = { db, now, auth, tutors, notifications, lessons };
 
-  app.get('/', (req, res) => res.json({ name: 'MediQueue API', version: 2 }));
+  app.get('/', (req, res) => res.json({ name: 'PickTutor API', version: 2 }));
   app.get('/health', async (req, res) => {
     try {
       await db.command({ ping: 1 });

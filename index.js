@@ -35,7 +35,7 @@ function start() {
 
 const app = start();
 if (process.env.NODE_ENV !== 'production') {
-  app.listen(PORT, () => console.log(`MediQueue API is running on http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`PickTutor API is running on http://localhost:${PORT}`));
 }
 
 module.exports = app;

@@ -10,10 +10,10 @@ const { MONGO_URI = '', DB_NAME, CLIENT_URI } = process.env;
 const DAY = 24 * 60 * 60 * 1000;
 
 // These two logins are public on purpose: the login page offers them as one-click demos.
-const DEMO_PASSWORD = 'MediQueue-demo-2026';
+const DEMO_PASSWORD = 'PickTutor-demo-2026';
 const DEMO = {
-  student: { name: 'Samira Ali', email: 'student@demo.mediqueue.app' },
-  tutor: { name: 'Nadia Rahman', email: 'tutor@demo.mediqueue.app' },
+  student: { name: 'Samira Ali', email: 'student@picktutor.example' },
+  tutor: { name: 'Nadia Rahman', email: 'tutor@picktutor.example' },
 };
 
 /** Small seeded random generator, so every run produces the same people and reviews. */
@@ -117,7 +117,7 @@ async function main() {
       from: new Date(now.getTime() + skipDays * DAY), to: new Date(now.getTime() + 30 * DAY),
     }).map((iso) => new Date(iso));
     const past = (days, hour) => DateTime.fromJSDate(now, { zone: 'Asia/Dhaka' }).minus({ days }).set({ hour, minute: 0, second: 0, millisecond: 0 }).toJSDate();
-    const link = 'https://meet.example.com/mediqueue-demo';
+    const link = 'https://meet.example.com/picktutor-demo';
     lessons.push(
       lessonFor(tanvir, demoStudent, 'regular', nextSlots(tanvir, 'regular', 2)[0], { meetingInfo: link, note: 'React state and props' }),
       lessonFor(farhana, demoStudent, 'trial', nextSlots(farhana, 'trial', 4)[1], { status: 'pending', trialLock: true, note: 'I need band 7 by June.' }),

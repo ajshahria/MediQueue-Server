@@ -1,6 +1,6 @@
-# MediQueue API
+# PickTutor API
 
-Express 5 and MongoDB API for [MediQueue](https://github.com/AbdulJulilShahria/MediQueue-Tutor-Booking-System), a tutor booking website.
+Express 5 and MongoDB API for [PickTutor](https://github.com/AbdulJulilShahria/MediQueue-Tutor-Booking-System), a tutor booking website.
 
 ## How double booking is prevented
 

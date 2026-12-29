@@ -1,7 +1,7 @@
 {
-  "name": "medi-queue-server",
+  "name": "pick-tutor-server",
   "version": "2.0.0",
-  "description": "MediQueue API: tutor search, calendar booking, reviews",
+  "description": "PickTutor API: tutor search, calendar booking, reviews",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
