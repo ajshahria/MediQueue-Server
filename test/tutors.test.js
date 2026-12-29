@@ -113,3 +113,10 @@ test('stats are counted from real data', async () => {
   assert.equal(body.lessons, 0);
   assert.equal(body.subjects.find((s) => s.name === 'Physics').tutors, 1);
 });
+
+test('the shared demo tutor keeps its public text, but can change hours', async () => {
+  const demo = await ctx.newTutor('DemoTutor');
+  await ctx.db.collection('tutorProfiles').updateOne({ slug: demo.slug }, { $set: { isDemo: true } });
+  assert.equal((await demo.put('/me/tutor', { ...profile, name: 'Changed' }).expect(403)).body.error.code, 'forbidden');
+  await demo.put('/me/tutor/availability', { timezone: 'UTC', daysOff: [], weekly: [] }).expect(200);
+});

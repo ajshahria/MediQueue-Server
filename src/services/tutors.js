@@ -1,5 +1,5 @@
 const { randomBytes } = require('node:crypto');
-const { notFound } = require('../errors');
+const { notFound, forbidden } = require('../errors');
 const { computeSlots, bookingWindow, LESSON_MINUTES } = require('./slots');
 
 const PAGE_SIZE = 12;
@@ -127,6 +127,8 @@ function createTutorService(db, now) {
   const findByUser = (userId) => tutors.findOne({ userId });
 
   async function saveProfile(user, data) {
+    // The demo tutor login is shared by every visitor, and this text is public.
+    if ((await findByUser(user.id))?.isDemo) throw forbidden('The shared demo profile cannot be edited. Create your own account to try this.');
     const createdAt = now();
     for (let attempt = 0; ; attempt += 1) {
       try {

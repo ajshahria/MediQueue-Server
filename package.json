@@ -8,6 +8,7 @@
     "dev": "node --env-file=.env.development --watch index.js",
     "db": "node scripts/local-db.js",
     "seed": "node --env-file=.env.development scripts/seed.js",
+    "make-admin": "node --env-file=.env.development scripts/make-admin.js",
     "test": "node --test test/*.test.js"
   },
   "keywords": [],
