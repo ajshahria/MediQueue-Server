@@ -1,6 +1,10 @@
 # env files
 .env*
+!.env.example
 
 # dependencies
 node_modules/
 .vercel
+
+# local development database
+.local-db/
