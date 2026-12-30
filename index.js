@@ -6,7 +6,7 @@ const { connect, ensureIndexes } = require('./src/db');
 const { createApp } = require('./src/app');
 const { createTokenVerifier } = require('./src/middleware/auth');
 
-const { MONGO_URI, DB_NAME, PORT = 5000, CLIENT_URI = 'https://medi-queue-tutor-booking-system-theta.vercel.app' } = process.env;
+const { MONGO_URI, DB_NAME, PORT = 5000, CLIENT_URI = 'https://picktutor.vercel.app' } = process.env;
 
 function start() {
   if (!MONGO_URI) {
